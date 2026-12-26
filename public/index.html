@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chorafi: plan your farm day</title>
+<meta name="description" content="Irrigation need, spraying weather and disease flags for your field, with an agent team you can ask.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header><h1>Chorafi</h1><p>Chorafi means "field" in Greek. Pick yours and see the next few days.</p></header>
+<main>
+<section class="pick"><label>Place <select id="place"></select></label><label>Crop <select id="crop"></select></label></section>
+<section class="cards">
+<article><h2>Water</h2><p id="water">Loading the forecast…</p><small id="water-rule"></small></article>
+<article><h2>Spraying weather</h2><p id="spray">Loading…</p><small id="spray-rule"></small></article>
+<article><h2>Disease weather</h2><p id="disease">Loading…</p><small id="disease-rule"></small></article>
+<article><h2>Tasks</h2><ul id="tasks"></ul><form id="task-form"><input id="task" maxlength="140" aria-label="New task" placeholder="Check drip lines"><button>Add</button></form></article>
+</section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask Chorafi</h2>
+  <p>Four agents work together: one plans, three check water, spraying weather and disease weather.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+</main>
+<footer><p>Estimates from forecasts, not agronomic advice. Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Built by George Kandilas for hackathons with AI coding help. <a href="https://github.com/kdngiorgos/chorafi">Source</a>.</p></footer>
+</body>
+</html>

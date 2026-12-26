@@ -1,0 +1,80 @@
+{
+  "brand": "Chorafi Assistant",
+  "networks": [
+    {
+      "name": "chorafi_assistant",
+      "front_man": "chorafi_assistant",
+      "hocon": "./chorafi_assistant.network.json",
+      "description": "Ask whether to irrigate, when spraying weather is good and whether disease weather is coming, for a few Greek places and crops.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "How much water will my olives need in the next few days?",
+        "When can I spray tomatoes in Pyrgos?",
+        "Any mildew weather for vines in Nemea? Add a task to check the vines.",
+        "What dose of copper should I use?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://chorafi.kdngiorgos.workers.dev/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "chorafi_assistant",
+    "front_man": "chorafi_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2f5d3a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "chorafi_assistant",
+        "front_man": "chorafi_assistant",
+        "aliases": [
+          "chorafi_assistant"
+        ],
+        "url": "chorafi_assistant"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_field",
+      "set_field",
+      "get_water_balance",
+      "get_spray_windows",
+      "get_disease_risk",
+      "add_task"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+:root{--ns-primary:#2f5d3a;--ns-accent:#7a5c1e}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f6f5ef;color:#1d241e}
+header,main,footer{max-width:60rem;margin:0 auto;padding:0 1rem}
+h1{margin:1.2rem 0 0;color:#2f5d3a}
+.pick{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+select,input,button{font:inherit;padding:.35rem .6rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin-bottom:1.5rem}
+article{background:#fff;border:1px solid #dcd9cc;border-radius:12px;padding:.2rem 1rem 1rem}
+small{color:#5c665e}
+footer{padding-block:1.5rem;font-size:.85rem;color:#5c665e}

@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "chorafi_assistant",
+      "front_man": "chorafi_assistant",
+      "aliases": [
+        "chorafi_assistant"
+      ],
+      "url": "chorafi_assistant"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

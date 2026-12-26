@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "chorafi_assistant"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
