@@ -1,5 +1,5 @@
 // Serves the static site (assets binding) and the site-funded model proxy on Workers AI.
-const MODEL = "@cf/openai/gpt-oss-20b";
+const MODEL = "@cf/openai/gpt-oss-120b";
 const text = (status, body) => new Response(body, { status, headers: { "content-type": "text/plain", "access-control-allow-origin": "*" } });
 
 export default {

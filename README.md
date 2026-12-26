@@ -18,7 +18,7 @@ flowchart LR
   C --> D[Disease agent]
   W & S & D --> A[Page functions: farm.js]
   A --> M[(Open-Meteo forecast)]
-  C -.model calls.-> P[Cloudflare Worker proxy] -.-> L[gpt-oss-20b on Workers AI]
+  C -.model calls.-> P[Cloudflare Worker proxy] -.-> L[gpt-oss-120b on Workers AI]
 ```
 - **Agents** are described in `public/chorafi_assistant.hocon` (Neuro SAN network) and run in the browser.
 - **Numbers come from code, not the model.** Agents call the same functions the page uses (`public/farm.js`).
@@ -40,5 +40,5 @@ npx wrangler deploy                      # your own Cloudflare account
 
 ## Credits
 - Browser agent runtime and site templates: [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) (`public/runtime/`, `public/bridge/`, `public/site.js`, `public/assistant.css`), under their licences.
-- Weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Model: OpenAI gpt-oss-20b on Cloudflare Workers AI.
+- Weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Model: OpenAI gpt-oss-120b on Cloudflare Workers AI.
 - Built by George Kandilas in December 2026, with AI coding tools.
